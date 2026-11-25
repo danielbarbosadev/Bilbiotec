@@ -16,10 +16,10 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     .AddCookie(options =>
     {
         // Página para qual o usuário será direcionado caso não esteja autenticado.
-       options.LoginPath = "Login/Index"; 
+       options.LoginPath = "/Login/Index"; 
 
         // Página para qual o usuário será direcionado caso não tenha permissão
-       options.AccessDeniedPath = "Login/AcessoNegado";
+       options.AccessDeniedPath = "/Login/AcessoNegado";
 
         // Define o tempo de validade autenticação
         // Inatividade
