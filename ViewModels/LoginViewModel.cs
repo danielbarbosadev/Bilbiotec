@@ -9,7 +9,6 @@ namespace Bibliotec_MVC.ViewModels
         public string Email { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "[Error] Informe a senha.")]
-        [MinLength(8, ErrorMessage = "[Error] Sua senha deve conter pelo menos 8 caracteres")]
         public string Senha { get; set; } = string.Empty;
         
         
