@@ -9,6 +9,7 @@ using Bibliotec_MVC.Models;
 using Bibliotec_MVC.ViewModels;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -100,7 +101,6 @@ namespace Bibliotec_MVC.Controllers
             string? tipoUsuario = administrador ? "Administrador" : aluno ? "Aluno" : null;
 
             // Cria uma lista de Claims com as informações do usuário autenticado
-            // 
 
             var claims = new List<Claim>
             {
@@ -114,7 +114,7 @@ namespace Bibliotec_MVC.Controllers
                 new Claim(ClaimTypes.Email, usuario.Email),
 
                 // Armazena o tipo de usuário para o controle de acesso
-                new Claim(ClaimTypes.Email, tipoUsuario)
+                new Claim(ClaimTypes.Role, tipoUsuario)
             };
 
             // Cria a identidade do usuário utilizando as Claims
@@ -129,5 +129,21 @@ namespace Bibliotec_MVC.Controllers
 
             return RedirectToAction("Index", "Home");
         }
-    }
+
+        [HttpPost]
+        public async Task<IActionResult> Logout()
+        {
+            // Remove os cookies de autenticação
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+
+            return RedirectToAction("Index", "Login");
+        }
+
+        [HttpGet]
+        // [Authorize]
+        public IActionResult AcessoNegado()
+        {
+            return View();
+        }
+    }  
 }

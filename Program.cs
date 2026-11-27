@@ -1,8 +1,13 @@
 using Bibliotec_MVC.Data;
 using Bibliotec_MVC.Models;
+using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+
+
+//Carrega as variáveis 
+Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
