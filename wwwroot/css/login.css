@@ -176,3 +176,87 @@ input,
     width: 30px;
     height: 30px;
 }
+
+/* Mantém o cartão e os campos dentro da largura disponível. */
+.conteudo,
+.login,
+.login * {
+    box-sizing: border-box;
+}
+
+.conteudo {
+    height: auto;
+    min-height: 90vh;
+    min-height: 90dvh;
+    padding: 32px 16px;
+    background-position: center;
+}
+
+.login {
+    width: 100%;
+    max-width: 600px;
+    padding: 50px clamp(24px, 6vw, 100px);
+}
+
+.login-cabecalho {
+    text-align: center;
+}
+
+/* Reserva espaço para o olho quando a senha é comprida. */
+.campo-senha input {
+    padding-right: 56px;
+}
+
+/* Tablets e janelas menores */
+@media (max-width: 768px) {
+    .login {
+        max-width: 520px;
+        padding: 36px 32px;
+        gap: 32px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    .conteudo {
+        padding: 20px 12px;
+    }
+
+    .login {
+        padding: 28px 20px;
+        gap: 24px;
+        border-radius: 20px;
+    }
+
+    .login-cabecalho img {
+        max-width: 64px;
+        height: auto;
+        margin-bottom: 8px;
+    }
+
+    .login-cabecalho h1 {
+        font-size: 1.25rem;
+    }
+
+    .login form {
+        gap: 16px;
+    }
+
+    .botao-entrar,
+    .botao-google {
+        font-size: 1rem;
+    }
+
+    .botao-entrar {
+        margin-top: 8px;
+    }
+
+    .botao-google {
+        gap: 12px;
+    }
+
+    .botao-google img {
+        width: 24px;
+        height: 24px;
+    }
+}

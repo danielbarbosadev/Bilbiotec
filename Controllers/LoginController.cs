@@ -60,7 +60,7 @@ namespace Bibliotec_MVC.Controllers
 
             if (usuario == null)
             {
-                ModelState.AddModelError("", "E-mail ou senha inválidos1.");
+                ModelState.AddModelError("", "E-mail ou senha inválidos.");
                 return View(loginModel);
             }
 
@@ -76,7 +76,7 @@ namespace Bibliotec_MVC.Controllers
             // Verifica se a senha está incorreta
             if (resultadoSenha == PasswordVerificationResult.Failed)
             {
-                ModelState.AddModelError("", "E-mail ou senha inválidos2.");
+                ModelState.AddModelError("", "E-mail ou senha inválidos.");
                 return View(loginModel);
             }
 
