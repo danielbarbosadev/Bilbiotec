@@ -1,3 +1,5 @@
+/* BUSCA */
+
 .area-busca {
     display: flex;
     align-items: center;
@@ -7,12 +9,14 @@
     margin-bottom: 30px;
 }
 
+
 .campo-busca {
+
     /* esse elemento pode ocupar o espaço disponível dentro do container flex. */
     flex: 1;
 
-    /*
-        flex: 1 é a mesma coisa que:
+    /* 
+        flex: 1; é a mesma coisa que:
             flex-grow: 1; o elemento pode crescer quando sobra espaço.
             flex-shrink: 1; o elemento pode encolher quando não existe espaço suficiente.
             flex-basis: 0%; fala para o elemento começar do 0% e junto com os outros, pode crescer ou diminuir.
@@ -23,11 +27,13 @@
 
     border: 1px solid var(--cor-bordas);
     border-radius: 10px;
+
     background-color: var(--branco);
 
     display: flex;
     align-items: center;
     gap: 20px;
+
 }
 
 .campo-busca i {
@@ -41,14 +47,15 @@
     border: none;
     outline: none;
 
+    height: 100%;
+
     font-family: inherit; /* estamos dizendo para herdar a fonte do pai */
     font-size: 1.1em;
     color: var(--textos-paginas);
-    background-color: transparent;
 }
 
 /* FILTRO */
-
+/* 
 .botao-filtro {
     height: 50px;
     width: 15%;
@@ -66,8 +73,9 @@
 
     gap: 20px;
 
-    color: var(--texto);
+    color: var(--textos-paginas);
 
+    font-family: inherit;
     font-size: 1em;
     font-weight: 600;
 
@@ -77,54 +85,57 @@
 
 .botao-filtro i {
     font-size: 20px;
-    color: var(--texto);
+    color: var(--textos-paginas);
 }
 
 .botao-filtro:hover {
     transform: translateY(-2px);
 
     box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
-}
+} */
 
-/* Lista livros */
+/* CABEÇALHO DA LISTA */
 
-.cabecalho-lista
-{
+.cabecalho-lista {
     display: grid;
-    grid-template-columns: 2fr repeat(4, 1fr);
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+
     align-items: center;
-    padding: 0px 20px;
+
+    padding: 0 20px 20px;
+
     font-weight: 700;
 }
 
-.cabecalho-lista h2:nth-child(1)
-{
+/* alinhando o nome a esquerda */
+.cabecalho-lista h2:nth-child(1) {
     text-align: left;
 }
 
-.cabecalho-lista h2
-{
+/* alinhando o restante a centro */
+.cabecalho-lista h2 {
     text-align: center;
     font-size: 1em;
 }
 
-.lista-livros
-{
+/* LISTA DE LIVROS */
+
+.lista-livros {
     display: flex;
     flex-direction: column;
+
     gap: 20px;
 }
 
-.livro
-{
+.livro {
     display: grid;
-    grid-template-columns: 2fr repeat(4, 1fr);
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
 
     align-items: center;
     justify-items: center;
 
     height: 60px;
-    padding: 0px 30px;
+    padding: 0 30px;
 
     border: 1px solid var(--cor-bordas);
     border-radius: 10px;
@@ -132,115 +143,116 @@
     font-size: 1em;
 }
 
-.livro p:nth-child(1)
-{
+.livro p:nth-child(1) {
     justify-self: flex-start;
 }
 
-input[type="checkbox"]
-{
+/* CHECKBOX */
+
+input[type="checkbox"] {
     height: 30px;
     width: 30px;
 
-    border: 1px solid var(--texto-paginas);
+    border: 1px solid var(--textos-paginas);
     border-radius: 5px;
 
+    /* muda a cor do checkbox */
+    /* accent-color: var(--cor-destaque); */
+
+    /* cancela a aparência padrão do checkbox */
     appearance: none;
     cursor: pointer;
 }
 
-input[type="checkbox"]:checked
-{
+input[type="checkbox"]:checked /*pseudo-classe*/ {
     background-color: var(--cor-destaque);
     border: none;
-} 
+}
 
-input[type="checkbox"]:checked::after
-{
+/* content é usado com o pseudo-elemento ::after */
+input[type="checkbox"]:checked::after {
     content: "✓";
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    width: 100%;
     height: 100%;
+    width: 100%;
 
-    color: #FFF;
-
+    color: var(--branco);
     font-size: 20px;
     font-weight: 800;
 }
 
-.btn-acao
-{
+/* BOTÕES DE AÇÃO */
+
+.botao-acao {
     border: none;
     background-color: transparent;
-    color: var(--texto-paginas);
+
+    color: var(--textos-paginas);
 
     font-size: 25px;
     transition: 0.3s;
 }
 
-.btn-acao:hover
-{
+.botao-acao:hover {
     color: var(--cor-destaque);
     transform: translateY(-1px);
     cursor: pointer;
 }
 
-.rodape-listagem
-{
+/* RODAPÉ DA LISTAGEM */
+
+.rodape-listagem {
     margin-top: 30px;
     padding-top: 10px;
 
     border-top: 1px solid var(--cor-bordas);
 
     display: grid;
-    align-items: center;
     grid-template-columns: 1fr auto;
-    
+    align-items: center;
 }
 
-.quantidade-livros
-{
+.quantidade-livros {
     font-size: 0.8em;
-    color: var(--texto-paginas);
+    color: var(--textos-paginas);
     font-weight: 600;
 }
 
-.paginacao
-{
+/* PAGINAÇÃO */
+
+.paginacao {
     display: flex;
     align-items: center;
     gap: 20px;
 }
 
-.btn-pagina
-{
+.botao-pagina {
     border: none;
     background-color: transparent;
 
-    color: var(--texto-paginas);
+    color: var(--textos-paginas);
     font-size: 15px;
 
     cursor: pointer;
 }
 
-.pagina-atual
-{
+.pagina-atual {
     display: flex;
-    justify-content: center;
     align-items: center;
-    
+    justify-content: center;
+
     width: 30px;
     height: 30px;
 
     border-radius: 10px;
 
     background-color: var(--azul-escuro);
-    color: #FFF;
+    color: var(--branco);
 
-    font-size: .8em;
+    font-size: 0.8em;
     font-weight: 700;
 }

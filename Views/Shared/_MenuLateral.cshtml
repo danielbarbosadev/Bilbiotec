@@ -1,3 +1,9 @@
+@{
+    @* Obter a controller *@
+    var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
+    var actionAtual = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
 <aside class="menu-lateral">
 
     <div class="topo-menu">
@@ -10,36 +16,36 @@
 
     <nav class="menu-navegacao">
 
-        <a asp-controller="Usuario" asp-action="Perfil" class="item-menu">
+        <a asp-controller="Usuario" asp-action="Perfil" class="item-menu @(controllerAtual == "Usuario" && actionAtual == "Perfil" ? "Ativo" : "")">
             <i class="fa-solid fa-user"></i>
             <span>Perfil</span>
         </a>
 
         @if (User.IsInRole("Administrador"))
         {
-            <a asp-controller="Usuario" asp-action="Cadastrar" class="item-menu">
+            <a asp-controller="Usuario" asp-action="Cadastrar" class="item-menu @(controllerAtual == "Usuario" && actionAtual == "Cadastrar" ? "Ativo" : "")">
                 <i class="fa-solid fa-user-plus"></i>
                 <span>Cadastrar Usuário</span>
             </a>
 
-            <a asp-controller="Usuario" asp-action="Index" class="item-menu">
+            <a asp-controller="Usuario" asp-action="Index" class="item-menu @(controllerAtual == "Usuario" && actionAtual == "Index" ? "Ativo" : "")">
                 <i class="fa-solid fa-user-group"></i>
                 <span>Listar Usuários</span>
             </a>
 
-            <a asp-controller="Livro" asp-action="Cadastrar" class="item-menu">
+            <a asp-controller="Livro" asp-action="Cadastrar" class="item-menu @(controllerAtual == "Livro" && actionAtual == "Cadastrar" ? "Ativo" : "")">
                 <i class="fa-solid fa-book-medical"></i>
                 <span>Cadastrar Livro</span>
             </a>
         }
 
-        <a asp-controller="Livro" asp-action="Index" class="item-menu">
+        <a asp-controller="Livro" asp-action="Index" class="item-menu @(controllerAtual == "Livro" && actionAtual == "Index" ? "Ativo" : "")">
             <i class="fa-solid fa-book-bookmark"></i>
             <span>Listar Livros</span>
         </a>
         @if (User.IsInRole("Administrador"))
         {
-            <a asp-controller="Reserva" asp-action="Index" class="item-menu">
+            <a asp-controller="Reserva" asp-action="Index" class="item-menu @(controllerAtual == "Reserva" && actionAtual == "Index" ? "Ativo" : "")">
                 <i class="fa-solid fa-address-book"></i>
                 <span>Livros Reservados</span>
             </a>
@@ -47,7 +53,7 @@
 
         @if (User.IsInRole("Aluno"))
         {
-            <a asp-controller="Favoritos" asp-action="Index" class="item-menu">
+            <a asp-controller="Favoritos" asp-action="Index" class="item-menu @(controllerAtual == "Favoritos" && actionAtual == "Index" ? "Ativo" : "")">
                 <i class="fa-solid fa-address-book"></i>
                 <span>Favoritos</span>
             </a>
@@ -55,7 +61,7 @@
     </nav>
 
     <!-- SAIR -->
-    <form asp-controller="Login" asp-action="Logout" method="post">
+    <form class="form-botao-sair" asp-controller="Login" asp-action="Logout" method="post">
         <button type="submit" class="botao-sair">
             <i class="fa-solid fa-right-from-bracket"></i>
             <span>Sair</span>
