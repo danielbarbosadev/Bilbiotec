@@ -9,7 +9,9 @@ using Bibliotec_MVC.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.Extensions.Logging;
 
 namespace Bibliotec_MVC.Controllers
@@ -67,7 +69,7 @@ namespace Bibliotec_MVC.Controllers
 
             if (emailExiste)
             {
-                ModelState.AddModelError("Email", "Este e-mail já está cadastrado.")
+                ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
             }
 
             // Valida campos especificos de aluno
@@ -105,6 +107,132 @@ namespace Bibliotec_MVC.Controllers
                     ModelState.AddModelError("IdCurso", "Selecione um curso válido");
                 }
             }
+            if (model.TipoUsuario == "Administrador")
+            {
+                if (string.IsNullOrWhiteSpace(model.NIF))
+                {
+                    ModelState.AddModelError("NIF", "Informe o NIF.");
+                }
+                else
+                {
+                    bool nifExiste = await _context.Administrador.AnyAsync(a => a.NIF == model.NIF);
+
+                    if (nifExiste)
+                    {
+                        ModelState.AddModelError("NIF", "Este NIF já está cadastrado.");
+                    }
+                }
+
+            }
+            // Verifica a extensão da imagem 
+            if (model.Foto != null)
+            {
+                // Obtem a extensão do arquivo e converte para letras minusculas
+                var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
+
+                string[] extensoesPermitidas = {".jpg", ".jpeg", ".png", ".webp"};
+
+                if (!extensoesPermitidas.Contains(extensao))
+                {
+                    // Verifica se a extensão do arquivo está entre as permitidas
+                    // Contains(extensão) -> Verifica se determinado valor está dentro do array, retorna true ou false.
+                    ModelState.AddModelError("Foto", "Formato de imagem inválido");
+                }
+            }
+            // Verifica se existem erros de validação 
+            if (!ModelState.IsValid)
+            {
+                // Temos que carregar os cursos novamente, pois o viewbag não mantém os dados entre as requisições 
+                // para preencher o select novamente, precisamos chamar CarregarCursos(); novamente
+                await CarregarCursos();
+                return View(model);
+            }
+            // Cria um novo usuário
+            Usuario usuario = new()
+            {
+              Nome = model.Nome,
+              Email = model.Email,
+              DataCadastro = DateTime.Now,
+              Excluido = false  
+            };
+
+            // Gera o hash da senha
+            usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
+
+            // Verifica se uma foto foi enviada
+            if (model.Foto != null)
+            {
+                // Define a pasta onde as fotos serão armazenadas 
+                // _environment.WebRootPath: retorna o caminho físico da pasta wwwroot
+                // Path.Combine(): combina as partes do caminho, utilizando os separadores adequados do sistema operacional
+
+                var pasta = Path.Combine(_environment.WebRootPath, "imgs", "Usuarios");
+
+                // Cria a pasta caso ela não exista
+                Directory.CreateDirectory(pasta);
+
+                // Obtém a extensão da imagem (que já validamos antes)
+                var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
+
+                // Gera um nome único para a imagem
+                var nomeArquivo = Guid.NewGuid().ToString() + extensao;
+
+                // Monta o caminho completo do arquivo
+                var caminho = Path.Combine(pasta , nomeArquivo);
+
+                //Salva a imagem
+                // FileStream: classe utilizada para realizar operações de leitura e escrita em arquivos
+                // FileMode.Create: cria um novo arquivo ou sobrescreve um arquvivo existente
+                using (var stream = new FileStream(caminho, FileMode.Create))
+                {
+                    // CopyToAsync(stream): copia o conteúdo da foto (que o usuário enviou: model.Foto) Enviada para o arquivo
+                    await model.Foto.CopyToAsync(stream);
+                }
+                
+                // Define o caminho da foto no banco de dados
+                usuario.CaminhoFoto = "/imgs/usuarios/" + nomeArquivo;
+            }
+
+            // Adiciona o usuário ao contexto
+            _context.Usuario.Add(usuario);
+
+            // Cria o registro específico do aluno
+            if (model.TipoUsuario == "Aluno")
+            {
+                Aluno aluno = new()
+                {
+                    IdAlunoNavigation = usuario,
+                    Matricula = model.Matricula!,
+                    Celular = model.Celular,
+                    DataNascimento = model.DataNascimento!.Value,
+                    IdCurso = model.IdCurso!.Value,
+                    EmailVerificado = false
+                };
+
+                _context.Aluno.Add(aluno);
+            }
+
+            // Cria o registro do adm
+            if (model.TipoUsuario == "Administrador")
+            {
+                Administrador administrador = new()
+                {
+                    IdAdministradorNavigation = usuario,
+                    NIF = model.NIF!,
+                    NivelAcesso = 1
+                };
+
+                _context.Administrador.Add(administrador);
+            }
+
+            // Salva o usuário e seu respectivo perfil (adm ou aluno)
+            await _context.SaveChangesAsync();
+
+            // Armazena uma mensagem temporária de sucesso
+            // Podemos estilizar depois 
+            TempData["Sucesso"] = "Usuário cadastrado com sucesso";
+
+            return RedirectToAction("Index");
         }
     }
 }
