@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using Bibliotec_MVC.Data;
 using Bibliotec_MVC.Models;
@@ -288,6 +289,43 @@ namespace Bibliotec_MVC.Controllers
 
             // Retornar a visualização da index(listagem de usuários), com os usuários encontrados (com filtro ou não)
             return View(usuarios);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Excluir(int id)
+        {
+            // Obtém o ID do usuário autenticado
+            var idUsuarioLogado = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+
+            // Impede que o adm exclua a própria conta
+            if (idUsuarioLogado == id.ToString())
+            {
+                TempData["Erro"] = "Você não pode excluir sua própria conta";
+
+                return RedirectToAction("Index");
+            }
+
+            // Busca usuário pelo ID
+            var usuario = await _context.Usuario.FirstOrDefaultAsync(u => u.IdUsuario == id);
+
+            // Verifica se o usuário existe
+            if (usuario == null)
+            {
+                return NotFound();
+            }
+
+            // Realiza a exclusão lógica do usuário
+            usuario.Excluido = true;
+
+            // Salva a alteração no banco de dados
+            await _context.SaveChangesAsync();
+
+            // Define mensagem de sucesso 
+            TempData["Sucesso"] = "Usuário excluído com sucesso";
+
+            // Redireciona para a listagem de usuários.
+            return RedirectToAction("Index");
         }
     }
 }
